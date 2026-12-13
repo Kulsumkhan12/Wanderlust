@@ -1,0 +1,154 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div id="filters">
+
+    <!-- Desktop filter list -->
+    <div class="filter-list">
+
+        <div class="filter">
+            <i class="fa-solid fa-fire"></i>
+            <p>Trending</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-bed"></i>
+            <p>Rooms</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-mountain-city"></i>
+            <p>Iconic Cities</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-mountain"></i>
+            <p>Mountains</p>
+        </div>
+        <div class="filter">
+            <i class="fa-brands fa-fort-awesome"></i>
+            <p>Castles</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-person-swimming"></i>
+            <p>Amazing pools</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-person-hiking"></i>
+            <p>Camping</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-seedling"></i>
+            <p>Farms</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-snowflake"></i>
+            <p>Arctic</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-umbrella-beach"></i>
+            <p>Beachfront</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-fire-burner"></i>
+            <p>Fireplaces</p>
+        </div>
+        <div class="filter">
+            <i class="fa-solid fa-house"></i>
+            <p>Villas</p>
+        </div>
+
+    </div>
+
+    <!-- Mobile filter dropdown -->
+    <div class="filter-dropdown">
+
+        <button class="filter-dropdown-btn"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mobileFilters"
+                aria-expanded="false"
+                aria-controls="mobileFilters">
+            <span>
+                <i class="fa-solid fa-sliders"></i>
+                Categories
+            </span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </button>
+
+        <div class="collapse" id="mobileFilters">
+            <div class="mobile-filter-list">
+                <span><i class="fa-solid fa-fire"></i> Trending</span>
+                <span><i class="fa-solid fa-bed"></i> Rooms</span>
+                <span><i class="fa-solid fa-mountain-city"></i> Iconic Cities</span>
+                <span><i class="fa-solid fa-mountain"></i> Mountains</span>
+                <span><i class="fa-brands fa-fort-awesome"></i> Castles</span>
+                <span><i class="fa-solid fa-person-swimming"></i> Amazing pools</span>
+                <span><i class="fa-solid fa-person-hiking"></i> Camping</span>
+                <span><i class="fa-solid fa-seedling"></i> Farms</span>
+                <span><i class="fa-solid fa-snowflake"></i> Arctic</span>
+                <span><i class="fa-solid fa-umbrella-beach"></i> Beachfront</span>
+                <span><i class="fa-solid fa-fire-burner"></i> Fireplaces</span>
+                <span><i class="fa-solid fa-house"></i> Villas</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tax toggle -->
+    <div class="tax-toggle">
+        <div class="form-check-reverse form-switch">
+            <input class="form-check-input"
+                   type="checkbox"
+                   role="switch"
+                   id="switchCheckDefault">
+
+            <label class="form-check-label"
+                   for="switchCheckDefault">
+                Display total after Taxes
+            </label>
+        </div>
+    </div>
+</div>
+
+
+<!-- Listing Cards -->
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 " >
+    <% for (let listing of allListings) { %>
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+            <div class="card col listing-card ">
+                <img src="<%= listing.image.url %>"
+                     class="card-img-top"
+                     alt="listing_image"
+                     style="height: 20rem;">
+                <div class="card-img-overlay"></div>
+                <div class="card-body">
+                    <p class="card-text">
+                        <b><%= listing.title %><br></b>
+                        &#8377;<%= listing.price.toLocaleString("en-IN") %> /night
+                        <i class="tax-info">
+                            &nbsp; &nbsp;+18% Gst
+                        </i>
+                    </p>
+                </div>
+
+            </div>
+
+        </a>
+
+    <% } %>
+
+</div>
+
+
+<!-- Tax Toggle JavaScript -->
+<script>
+
+    let taxSwitch = document.getElementById("switchCheckDefault");
+    taxSwitch.addEventListener("click", () => {
+        let taxInfo = document.getElementsByClassName("tax-info");
+        for (let info of taxInfo) {
+            if (info.style.display !== "inline") {
+                info.style.display = "inline";
+            } else {
+                info.style.display = "none";
+            }
+        }
+    });
+</script>

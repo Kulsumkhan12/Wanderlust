@@ -1,0 +1,110 @@
+
+<nav class="navbar navbar-expand-md bg-1 fg-2 border-bottom sticky-top">
+
+    <div class="container-fluid">
+
+        <!-- Brand -->
+        <a class="navbar-brand brand-logo d-flex align-items-center gap-0.5"
+           href="/listings">
+
+            <i class="fa-brands fa-airbnb"></i>
+            <span class="brand-name">wanderlust</span>
+
+        </a>
+
+        <!-- Hamburger button -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- Navbar content -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- All Stays -->
+            <% if (typeof listing !== "undefined" && listing) { %>
+
+                <div class="navbar-nav navbar-stays">
+                    <a class="nav-link nav-ghost" href="/listings">
+                        <b>All Stays</b>
+                    </a>
+                </div>
+
+            <% } %>
+
+
+            <!-- Search bar -->
+            <% if (typeof allListings !== "undefined") { %>
+
+                <div class="navbar-search">
+
+                    <form class="d-flex search-form" role="search">
+
+                        <input class="form-control search-inp"
+                               type="search"
+                               placeholder="Search destinations ...." />
+
+                        <button class="btn btn-search" type="submit">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Search</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            <% } %>
+
+
+            <!-- Right side navbar items -->
+            <div class="navbar-nav navbar-actions">
+
+                <!-- Host your home -->
+                <a class="nav-link nav-outline" href="/listings/new">
+
+                    <span class="host-full">List Your Stay</span>
+                    <span class="host-short">List Your Stay</span>
+
+                    <i class="fa-solid fa-house"></i>
+
+                </a>
+
+
+                <!-- If user is logged out -->
+                <% if (!currUser) { %>
+
+                    <a class="nav-link nav-signup" href="/signup">
+                        <b>Signup</b>
+                        <i class="fa-solid fa-user-plus"></i>
+                    </a>
+
+                    <a class="nav-link nav-login" href="/login">
+                        <b>Login</b>
+                        <i class="fa-solid fa-circle-user"></i>
+                    </a>
+
+                <% } %>
+
+
+                <!-- If user is logged in -->
+                <% if (currUser) { %>
+
+                    <a class="nav-link nav-logout" href="/logout">
+                        <b>Logout</b>
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
