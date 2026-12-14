@@ -90,8 +90,8 @@ router.post("/:listingId", isLoggedIn, wrapAsync(async (req, res) => {
 
     await newBooking.save();
 
-    req.flash("success", "Your booking request has been submitted successfully!");
-    res.redirect("/");
+req.flash("success", "Your booking request has been submitted successfully!");
+res.redirect("/listings");
 
 }));
 
