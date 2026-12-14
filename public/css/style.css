@@ -58,21 +58,7 @@ body {
     color: #fe424d;
 }
 
-/* All Stays */
 
-.nav-ghost {
-    border-radius: 25px;
-    padding: 0.5rem 1rem !important;
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: #000000 !important;
-    transition: 0.3s ease;
-    border: 2px solid #fe424d;
-}
-
-.nav-ghost:hover {
-    background-color: #ffffff;
-}
 
 /* Navbar Search */
 
@@ -212,13 +198,18 @@ body {
 
 /* FOOTER */
 
-.f-info-links a {
-    text-decoration: none;
+/* Footer */
+.f-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 8rem;
+    padding: 1.5rem 1rem;
+    background-color: #172B35;
     color: white;
-}
-
-.f-info-links a:hover {
-    text-decoration: underline;
+    gap: 0.8rem;
 }
 
 .f-info-socials,
@@ -226,32 +217,28 @@ body {
 .f-info-brand {
     width: 100%;
     display: flex;
-    align-items: center;
     justify-content: center;
-}
-
-.f-info-socials {
-    color: white;
-}
-
-.f-info-brand {
-    color: white;
+    align-items: center;
 }
 
 .f-info-socials i {
-    margin-right: 2rem;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
+    margin: 0 0.8rem;
 }
 
-.f-info {
-    text-align: center;
-    display: flex;
-    height: 8rem;
-    background-color: #172B35;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-content: space-evenly;
-    align-items: center;
+.f-info-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 0.6rem;
+    font-size: 0.9rem;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+.f-info-brand {
+    font-size: 0.85rem;
 }
 
 /* LISTING CARDS */
@@ -1015,11 +1002,7 @@ body {
         width: 100%;
     }
 
-    /* All Stays */
 
-    .navbar-stays {
-        margin-bottom: 0.8rem;
-    }
 
     /* Search */
 
@@ -1107,12 +1090,7 @@ body {
     }
 }
 
-/* All Stays button */
-.navbar-stays {
-    display: flex;
-    flex-direction: row !important;
-    align-items: center;
-}
+
 
 /* Mobile hamburger menu */
 @media (max-width: 767px) {
@@ -1129,20 +1107,7 @@ body {
     }
 }
 
-/* All Stays - responsive visibility fix */
-.navbar-stays {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-shrink: 0;
-    visibility: visible !important;
-    opacity: 1 !important;
-}
 
-.navbar-stays .nav-link {
-    display: inline-flex !important;
-    visibility: visible !important;
-    white-space: nowrap;
-}
 
 /* Hamburger menu */
 @media (max-width: 767px) {
@@ -1228,4 +1193,192 @@ body {
 .auth-card .form-control:focus {
     border-color: #fe424d;
     box-shadow: 0 0 0 0.2rem rgba(254, 66, 77, 0.15);
+}
+
+
+/* =================================
+   SHOW PAGE - MOBILE IMPROVEMENTS
+================================= */
+
+@media (max-width: 576px) {
+
+    /* Main listing container */
+    .show-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    /* Listing title */
+    .show-content > h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 1rem;
+    }
+
+    /* Listing image */
+    .show-card .show-img {
+        width: 100% !important;
+        height: 240px !important;
+        object-fit: cover;
+        border-radius: 1.2rem !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Card content */
+    .show-card .card-body {
+        padding: 1rem 0.1rem !important;
+    }
+
+    /* Host information */
+    .show-owner {
+        font-size: 0.85rem;
+        margin-bottom: 0.7rem;
+    }
+
+    /* Description */
+    .show-desc {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 1.2rem;
+    }
+
+    /* Price and location */
+    .show-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding-top: 1rem;
+    }
+
+    .show-price {
+        font-size: 1.4rem;
+    }
+
+    .show-location {
+        font-size: 0.9rem;
+        text-align: left;
+    }
+}
+
+/* SHOW WANDERLUST BRAND ON ALL SCREEN SIZES */
+
+@media (max-width: 767px) {
+
+    .brand-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.2rem;
+        flex-shrink: 0;
+    }
+
+    .brand-logo span {
+        display: inline !important;
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #fe424d;
+    }
+
+    .brand-logo i {
+        font-size: 1.8rem;
+    }
+
+}
+
+/* Smaller reviews on mobile */
+@media (max-width: 576px) {
+    .reviews-heading {
+        font-size: 1.1rem;
+        margin-bottom: 0.7rem;
+    }
+
+    .review-card {
+        padding: 0.2rem;
+        border-radius: 12px;
+    }
+
+    .review-card .card-body {
+        padding: 0.75rem !important;
+    }
+
+    .review-card .card-title {
+        font-size: 0.9rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .review-card .card-text {
+        font-size: 0.82rem;
+        line-height: 1.45;
+        margin-bottom: 0.4rem;
+    }
+
+    .review-card p {
+        margin-bottom: 0.4rem;
+    }
+
+    .review-card .starability-result {
+        transform: scale(0.85);
+        transform-origin: left center;
+        margin-bottom: 0.2rem;
+    }
+
+    .review-section .row {
+        --bs-gutter-y: 0.6rem;
+    }
+}
+@media (max-width: 576px) {
+    .review-card .starability-result {
+        transform: scale(0.7);
+        transform-origin: left center;
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .f-info {
+        min-height: auto;
+        padding: 1.2rem 0.5rem;
+        gap: 0.7rem;
+    }
+
+    .f-info-socials i {
+        font-size: 1rem;
+        margin: 0 0.65rem;
+    }
+
+    .f-info-links a {
+        font-size: 0.78rem;
+        margin: 0 0.4rem;
+    }
+
+    .f-info-brand {
+        font-size: 0.75rem;
+    }
+}
+/* Back button */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 1rem 0 1.2rem;
+    transition: 0.2s ease;
+}
+
+.back-btn:hover {
+    color: #fe424d;
+    transform: translateX(-3px);
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .back-btn {
+        font-size: 0.8rem;
+        margin: 0.7rem 0 1rem;
+    }
 }
