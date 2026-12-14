@@ -16,7 +16,6 @@ module.exports.renderNewForm=(req, res) => {
     res.render("listings/new.ejs");
 };
 
-
 //show
 module.exports.showListing=(async (req, res) => {
     let {id} = req.params;
@@ -98,7 +97,7 @@ module.exports.destroyListing=async(req,res)=>
     let {id} = req.params;
     let deletedListing=await Listing.findByIdAndDelete(id);
     console.log(deletedListing);
-    req.flash("success","Listing Deleated!");
+    req.flash("success","Listing Deleted!");
 
     res.redirect("/listings");
 };
