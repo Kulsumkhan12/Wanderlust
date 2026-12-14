@@ -1758,3 +1758,9 @@ body {
 .booking-back-link:hover {
     color: #fe424d;
 }
+
+@media (max-width: 576px) {
+    .search-form {
+        display: none !important;
+    }
+}
