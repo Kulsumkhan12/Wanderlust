@@ -14,6 +14,13 @@ The project focuses on building a responsive and user-friendly platform while im
 - Flash Messages: Display success and error notifications for user actions.
 - Responsive Design: User-friendly interface across different screen sizes.
 
+
+**###Live Demo🌐** : Explore WanderLust here: https://major-porject-83zo.onrender.com/
+
+The server may take a few seconds to start after a period of inactivity, so the initial website load might be slightly delayed.
+
+**Note:** For the best browsing experience, Google Chrome is recommended.
+
 **###Tech Stack** 
  
 **Frontend**: HTML5, CSS3, JavaScript, EJS, Bootstrap, Font Awesome.
@@ -59,12 +66,6 @@ The project focuses on building a responsive and user-friendly platform while im
 6. Start the application: nodemon app.js
 
 7. Open `http://localhost:8080` in your browser.
-
-**###Live Demo🌐**
-
-Explore WanderLust here: https://major-porject-83zo.onrender.com/
-
-**Note:** For the best browsing experience, Google Chrome is recommended.
 
 **🚀 Future Improvements**
 
