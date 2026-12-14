@@ -35,6 +35,14 @@
                     </div>
                 </div>
             </div>
+              
+<!-- Booking Button -->
+<div class="mt-3 mb-3">
+   <a href="/bookings/<%= listing._id %>/new">
+    Book Now <i class="fa-solid fa-calendar-check"></i>
+</a>
+</div>
+
 
             <!-- Edit and Delete Buttons -->
             <% if(currUser && listing.owner._id.equals(currUser._id)) { %>

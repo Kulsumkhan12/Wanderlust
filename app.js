@@ -19,7 +19,7 @@ const LocalStrategy=require("passport-local");
 const User =require("./models/user.js");
 
 
-
+const bookingRouter = require("./routes/booking.js");
 const listingRouter=require("./routes/listing.js");
 const reviewsRouter=require("./routes/review.js");
 const userRouter=require("./routes/user.js");
@@ -78,6 +78,8 @@ app.use(flash());
 
 app.use(passport.initialize());
 app.use(passport.session());
+
+
 passport.use(new LocalStrategy(User.authenticate()));
 
 passport.serializeUser(User.serializeUser());
@@ -91,6 +93,9 @@ app.use((req,res,next) =>{
 
         next();
 });
+
+app.use("/bookings", bookingRouter);
+
  
 
 app.get("/", (req, res) => {

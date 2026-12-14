@@ -102,3 +102,25 @@ module.exports.destroyListing=async(req,res)=>
 
     res.redirect("/listings");
 };
+
+
+module.exports.index = async (req, res) => {
+    const { sort } = req.query;
+
+    let sortOption = {};
+
+    if (sort === "price-low") {
+        sortOption = { price: 1 };
+    } else if (sort === "price-high") {
+        sortOption = { price: -1 };
+    } else if (sort === "newest") {
+        sortOption = { _id: -1 };
+    }
+
+    const allListings = await Listing.find({}).sort(sortOption);
+
+    res.render("listings/index.ejs", {
+        allListings,
+        sort
+    });
+};

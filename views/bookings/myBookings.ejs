@@ -1,0 +1,97 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container mt-4 mb-5">
+
+
+    <a href="/listings" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to All Stays
+    </a>
+    
+    <h2 class="mb-4">My Bookings</h2>
+
+    <% if(bookings.length === 0) { %>
+
+        <div class="text-center mt-5">
+            <i class="fa-regular fa-calendar-xmark fa-3x mb-3"></i>
+            <h4>No bookings yet!</h4>
+            <p class="text-muted">Your requested stays will appear here.</p>
+
+            <a href="/listings" class="btn btn-dark mt-2">
+                Explore Stays
+            </a>
+        </div>
+
+    <% } else { %>
+
+        <div class="row g-4">
+
+            <% for(let booking of bookings) { %>
+
+                <% if(booking.listing) { %>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <div class="booking-card h-100">
+
+                            <img
+                                src="<%= booking.listing.image.url %>"
+                                class="booking-img"
+                                alt="Listing image"
+                            >
+
+                            <div class="booking-body">
+
+                                <h5 class="booking-title">
+                                    <%= booking.listing.title %>
+                                </h5>
+
+                                <p class="booking-location">
+                                    <%= booking.listing.location %>, <%= booking.listing.country %>
+                                </p>
+
+                                <hr class="booking-divider">
+
+                                <div class="booking-row">
+                                    <span class="booking-label">Check-in:</span>
+                                    <span class="booking-value"><%= new Date(booking.checkIn).toLocaleDateString("en-IN") %></span>
+                                </div>
+
+                                <div class="booking-row">
+                                    <span class="booking-label">Check-out:</span>
+                                    <span class="booking-value"><%= new Date(booking.checkOut).toLocaleDateString("en-IN") %></span>
+                                </div>
+
+                                <div class="booking-row">
+                                    <span class="booking-label">Guests:</span>
+                                    <span class="booking-value"><%= booking.guests %></span>
+                                </div>
+
+                                <div class="booking-row">
+                                    <span class="booking-label">Total Price:</span>
+                                    <span class="booking-value">₹<%= booking.totalPrice.toLocaleString("en-IN") %></span>
+                                </div>
+
+                                <div class="booking-row">
+                                    <span class="booking-label">Status:</span>
+                                    <span class="booking-value">
+                                        <span class="booking-status status-<%= booking.status.toLowerCase() %>">
+                                            <%= booking.status %>
+                                        </span>
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                <% } %>
+
+            <% } %>
+
+        </div>
+
+    <% } %>
+
+</div>

@@ -1,16 +1,23 @@
 
 <nav class="navbar navbar-expand-md bg-1 fg-2 border-bottom sticky-top">
-
     <div class="container-fluid">
 
         <!-- Brand -->
-        <a class="navbar-brand brand-logo d-flex align-items-center gap-0.5"
+        <a class="navbar-brand brand-logo d-flex align-items-center gap-0"
            href="/listings">
-
             <i class="fa-brands fa-airbnb"></i>
             <span class="brand-name">wanderlust</span>
-
         </a>
+
+        <!-- Login and Signup: Always visible when logged out -->
+<div class="auth-quick-links">
+    <% if (!currUser) { %>
+        <a class="nav-link nav-login" href="/login"><b>Login</b></a>
+        <a class="nav-link nav-signup" href="/signup"><b>Signup</b></a>
+    <% } else { %>
+        <a class="nav-link nav-logout" href="/logout"><b>Logout</b></a>
+    <% } %>
+</div>
 
         <!-- Hamburger button -->
         <button class="navbar-toggler" type="button"
@@ -19,24 +26,16 @@
                 aria-controls="navbarNav"
                 aria-expanded="false"
                 aria-label="Toggle navigation">
-
             <span class="navbar-toggler-icon"></span>
-
         </button>
 
-        <!-- Navbar content -->
+        <!-- Collapsible navbar content -->
         <div class="collapse navbar-collapse" id="navbarNav">
-
-
-
 
             <!-- Search bar -->
             <% if (typeof allListings !== "undefined") { %>
-
                 <div class="navbar-search">
-
                     <form class="d-flex search-form" role="search">
-
                         <input class="form-control search-inp"
                                type="search"
                                placeholder="Search destinations ...." />
@@ -45,57 +44,29 @@
                             <i class="fa-solid fa-magnifying-glass"></i>
                             <span>Search</span>
                         </button>
-
                     </form>
-
                 </div>
-
             <% } %>
 
+            <!-- Navbar actions -->
+            
+<!-- Navbar actions -->
+<div class="navbar-nav navbar-actions">
 
-            <!-- Right side navbar items -->
-            <div class="navbar-nav navbar-actions">
+    <% if(currUser) { %>
+        <a class="nav-link nav-outline" href="/bookings/my">
+            <span>My Bookings</span>
+            <i class="fa-regular fa-calendar-check"></i>
+        </a>
+    <% } %>
 
-                <!-- Host your home -->
-                <a class="nav-link nav-outline" href="/listings/new">
+    <a class="nav-link nav-outline" href="/listings/new">
+        <span>List Your Stay</span>
+        <i class="fa-solid fa-house"></i>
+    </a>
 
-                    <span class="host-full">List Your Stay</span>
-                    <span class="host-short">List Your Stay</span>
-
-                    <i class="fa-solid fa-house"></i>
-
-                </a>
-
-
-                <!-- If user is logged out -->
-                <% if (!currUser) { %>
-
-                    <a class="nav-link nav-signup" href="/signup">
-                        <b>Signup</b>
-                        <i class="fa-solid fa-user-plus"></i>
-                    </a>
-
-                    <a class="nav-link nav-login" href="/login">
-                        <b>Login</b>
-                        <i class="fa-solid fa-circle-user"></i>
-                    </a>
-
-                <% } %>
-
-
-                <!-- If user is logged in -->
-                <% if (currUser) { %>
-
-                    <a class="nav-link nav-logout" href="/logout">
-                        <b>Logout</b>
-                    </a>
-
-                <% } %>
-
-            </div>
+</div>
 
         </div>
-
     </div>
-
 </nav>
